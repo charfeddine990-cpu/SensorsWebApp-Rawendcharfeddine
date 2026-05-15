@@ -1,0 +1,60 @@
+﻿@model IEnumerable<SensorsWebApp_Rawendcharfeddine.Models.capteur>
+
+@{
+    ViewData["Title"] = "SensorsAndTheirStations";
+}
+
+<h1>SensorsAndTheirStations</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ValeurMesuree)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Unite)
+            </th>
+            <th>
+               NomStation
+            </th>
+            
+            
+            <th>
+            
+               VilleStation
+            </th>
+               
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nom)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.ValeurMesuree)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Unite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Station.NomStation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Station.VilleStation)
+            </td>
+           
+        </tr>
+}
+    </tbody>
+</table>
